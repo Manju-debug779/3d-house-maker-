@@ -1,0 +1,23 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+body, .layout { display: flex; height: 100vh; background: #061224; color: #e2e8f0; }
+.panel { width: 340px; padding: 20px; background: #0c1f38; border-right: 1px solid #1e3a5f; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+h1 { font-size: 1.3rem; color: #7dd3fc; }
+.pill { font-size: 0.78rem; padding: 6px 8px; border-radius: 6px; background: #061224; border: 1px solid #254b7a; color: #bae6fd; }
+form { display: flex; flex-direction: column; gap: 10px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: #cbd5e1; }
+input, select, textarea { background: #061224; color: #f8fafc; border: 1px solid #254b7a; border-radius: 6px; padding: 8px; }
+button { background: #0284c7; color: #fff; border: 0; border-radius: 6px; padding: 10px; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: 0.6; }
+.status { font-size: 0.84rem; padding: 8px; border-radius: 6px; background: #0b2e4d; border: 1px solid #38bdf8; }
+.status.err { background: #3f131b; border-color: #f87171; }
+.hidden { display: none !important; }
+.history { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.history li { background: #061224; border: 1px solid #1e3a5f; border-radius: 6px; padding: 8px; cursor: pointer; font-size: 0.85rem; }
+.history li:hover { border-color: #38bdf8; }
+.canvas-area { flex: 1; padding: 24px; overflow-y: auto; display: flex; align-items: center; justify-content: center; }
+.empty { color: #94a3b8; border: 1px dashed #254b7a; padding: 36px; border-radius: 12px; }
+.card { width: 100%; max-width: 980px; background: #0c1f38; border: 1px solid #1e3a5f; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; }
+.tag { font-size: 0.75rem; background: #061224; color: #7dd3fc; padding: 4px 8px; border-radius: 4px; }
+.card img { width: 100%; border-radius: 8px; border: 1px solid #254b7a; background: #061224; }
+.summary { background: #061224; padding: 12px; border-radius: 8px; font-size: 0.78rem; color: #bae6fd; overflow-x: auto; }
