@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: house3d
+    runtime: python
+    rootDir: house3d
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn server:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      - key: GROK_API_KEY
+        sync: false
+      - key: GROK_BASE_URL
+        value: https://api.x.ai/v1
+      - key: GROK_MODEL
+        value: grok-3-mini
+      - key: GROK_USE_CHAT_COMPLETIONS
+        value: "true"
+      - key: DEFAULT_COST_PER_SQFT
+        value: "2000"
+      - key: DB_PATH
+        value: /tmp/house3d.db

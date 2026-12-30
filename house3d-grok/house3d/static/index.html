@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D blueprint house planner</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel">
+      <h1>3D blueprint house planner</h1>
+      <p class="sub">Describe your plot and Grok plans the house.</p>
+
+      <label for="prompt">Describe your house</label>
+      <textarea id="prompt" rows="4">3BHK house on a 30x50 plot, road on the east side, two floors</textarea>
+
+      <button id="generateBtn" type="button">Generate with Grok</button>
+      <div id="status" class="status" role="status"></div>
+
+      <div class="grid">
+        <label>Plot width (ft) <input id="widthFt" type="number" value="30" min="10" max="500" /></label>
+        <label>Plot depth (ft) <input id="depthFt" type="number" value="50" min="10" max="500" /></label>
+        <label>Floors
+          <select id="floors">
+            <option value="1">Ground</option>
+            <option value="2" selected>Ground + 1</option>
+          </select>
+        </label>
+        <label>Bedrooms (BHK)
+          <select id="bhk">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+        <label>Road is on the
+          <select id="roadFacing">
+            <option value="East" selected>East</option>
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="West">West</option>
+          </select>
+        </label>
+        <label>Cost per sq ft (₹) <input id="costPerSqft" type="number" value="2000" min="500" /></label>
+      </div>
+
+      <div id="estimate" class="estimate"></div>
+    </aside>
+
+    <main class="viewer">
+      <canvas id="blueprintCanvas"></canvas>
+    </main>
+  </div>
+
+  <script src="/planner.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
